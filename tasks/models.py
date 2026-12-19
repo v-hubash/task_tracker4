@@ -15,8 +15,8 @@ class Task(models.Model):
         ('urgent', 'Urgent'),
     ]
 
-    title = models.CharField(max_length=200)
-    description = models.TextField(null=True, blank=True)
+    title = models.CharField(max_length=200, verbose_name="Назва завдання")
+    description = models.TextField(null=True, blank=True, verbose_name="Опис завдання")
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='pending')
     priority = models.CharField(max_length=20, choices=PRIORITY_CHOICES, default='medium')
     deadline = models.DateTimeField(null=True, blank=True)
@@ -31,6 +31,9 @@ class Task(models.Model):
 
     def __str__(self):
         return f"{self.title} - {self.get_status_display()} - {self.get_priority_display()}"
+
+    class Meta:
+        ordering = ['-updated_at', '-created_at']
 
 
 class Comment(models.Model):
