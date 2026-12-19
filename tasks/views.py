@@ -32,6 +32,12 @@ class TaskListView(LoginRequiredMixin,  ListView):
         return task_list
 
 
+class AssignedTaskListView(TaskListView):
+    def get_queryset(self):
+        task_list = Task.objects.filter(assigned_to=self.request.user)
+        return task_list
+
+
 class TaskDetailView( UserHasAccessMixin, DetailView):
     model = Task
     template_name = 'task_detail.html'

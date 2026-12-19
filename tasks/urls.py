@@ -11,5 +11,6 @@ urlpatterns = [
     path('tasks/<int:pk>/', views.TaskDetailView.as_view(), name='task_detail'),
     path('tasks/create', views.TaskCreateView.as_view(), name='task_create'),
     path('tasks/<int:pk>/edit', views.TaskUpdateView.as_view(), name='task_edit'),
+    path('tasks/assigned/', views.AssignedTaskListView.as_view(), name='assigned_task_list'),
 
 ]
